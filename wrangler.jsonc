@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tanstack-start-app",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  "d1_databases": [
+    {
+      "binding": "cortex_d1",
+      "database_name": "cortex-d1",
+      "database_id": "e965f783-1390-4f5a-9491-62664043fde1",
+      "migrations_dir": "migrations",
+      "remote": true,
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MY_PORTFOLIO_BUCKET",
+      "bucket_name": "portfolio",
+      "remote": true,
+    },
+  ],
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "cortex-vectors",
+      "remote": true,
+    },
+  ],
+  "workflows": [
+    {
+      "name": "cortex-process-item",
+      "binding": "PROCESS_ITEM_WORKFLOW",
+      "class_name": "ProcessItemWorkflow",
+    },
+  ],
+}
